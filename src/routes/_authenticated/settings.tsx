@@ -46,7 +46,7 @@ function SettingsPage() {
   const { data: settings } = useSuspenseQuery(settingsQuery);
   const { data: demoCount } = useQuery(demoCountQuery);
 
-  const form = useForm<SettingsFormValues>({
+  const form = useForm<SettingsFormValues, unknown, SettingsFormValues>({
     resolver: zodResolver(settingsSchema),
     defaultValues: {
       currency: settings.currency,
