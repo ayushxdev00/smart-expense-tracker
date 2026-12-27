@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798350232925,
+      "tag": "0000_create_pocketwise_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798352150112,
+      "tag": "0001_revoke_anon_table_access",
+      "breakpoints": true
+    }
+  ]
+}
