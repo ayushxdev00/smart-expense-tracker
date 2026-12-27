@@ -65,7 +65,7 @@ export type OverallBudgetFormValues = z.infer<typeof overallBudgetSchema>;
 
 export const settingsSchema = z.object({
   // A plain predicate (not a type guard) keeps the form's input and output types identical.
-  currency: z.string().refine((v) => isCurrencyCode(v), "Choose a currency"),
+  currency: z.string().refine((v): boolean => isCurrencyCode(v), "Choose a currency"),
   monthlyBudget: optionalAmountField,
 });
 export type SettingsFormValues = z.infer<typeof settingsSchema>;
