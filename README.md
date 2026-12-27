@@ -36,7 +36,7 @@ SQL migrations live in `drizzle/migrations/`. They create transactions, budgets,
 - `src/test/` — tests.
 
 ## Verification status
-A GitHub Actions workflow is configured to run typechecking, unit tests, lint and a production build on pushes and pull requests to `main`. These checks have not yet been confirmed green. The app has not yet received a successful production build or browser end-to-end verification in this handoff. Authentication, database CRUD, budgets, CSV export, responsive behavior and database policies still need a full integration pass with a configured Supabase project.
+GitHub Actions run #5 completed successfully: dependency installation, TypeScript typechecking, unit tests, ESLint and the production build all passed for commit `70ef98da92d63dd5aed5e17c752bf6975194240c`. The production build is verified in CI. A Vercel deployment is not yet live: the Vercel team needs a GitHub Login Connection before it can link this repository. The project also has no Supabase environment variables configured, so live authentication and database operations cannot yet be verified. Browser end-to-end testing remains outstanding.
 
 This is a work in progress, not production-ready financial software. Review calculations and database security before relying on it for financial records.
 
