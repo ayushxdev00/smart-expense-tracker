@@ -116,10 +116,26 @@ function AuthPage() {
   }
 
   async function social(provider: "google" | "lovable") {
-    const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: `${window.location.origin}/auth`,
-    });
-    if (result.error) toast.error("We couldn't sign you in. Please try again.");
+    try {
+      if (provider === "google") {
+        // Use this Supabase project's OAuth flow so the callback returns directly
+        // to this deployed app, rather than relying on Lovable's hosted auth flow.
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: `${window.location.origin}/auth` },
+        });
+        if (error) throw error;
+        return;
+      }
+
+      const result = await lovable.auth.signInWithOAuth("lovable", {
+        redirect_uri: `${window.location.origin}/auth`,
+      });
+      if (result.error) throw result.error;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Please try again.";
+      toast.error(`We couldn't sign you in: ${message}`);
+    }
   }
 
   const title = mode === "signin" ? "Welcome back" : mode === "signup" ? "Create your account" : "Reset your password";
